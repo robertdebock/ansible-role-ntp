@@ -8,6 +8,9 @@ _ntp_packages:
     - anacron
   Debian-13:
     - ntpsec
+  # Ubuntu 26.04 (OS family Debian, major version 26) dropped `ntp` too.
+  Debian-26:
+    - ntpsec
   Debian-n/a:
     - ntpsec
   RedHat-7:
@@ -30,6 +33,7 @@ ntp_packages: "{{ _ntp_packages[ansible_facts['os_family'] ~ '-' ~ ansible_facts
 _ntp_configuration_directory:
   default: /etc
   Debian-13: /etc/ntpsec
+  Debian-26: /etc/ntpsec
 
 ntp_configuration_directory: "{{ _ntp_configuration_directory[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_ntp_configuration_directory['default']) }}"
 
@@ -37,6 +41,7 @@ ntp_configuration_directory: "{{ _ntp_configuration_directory[ansible_facts['os_
 _ntp_drift_file:
   default: /var/lib/ntp/ntp.drift
   Debian-13: /var/lib/ntpsec/ntp.drift
+  Debian-26: /var/lib/ntpsec/ntp.drift
 
 ntp_drift_file: "{{ _ntp_drift_file[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_ntp_drift_file['default']) }}"
 
@@ -52,6 +57,7 @@ _ntp_service:
   default: ntpd
   Debian: ntp
   Debian-13: ntpsec
+  Debian-26: ntpsec
   Alpine: openntpd
   RedHat-7: ntpd
   RedHat: chronyd
