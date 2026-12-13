@@ -21,6 +21,9 @@ galaxy_info:
       versions:
         - jammy
         - resolute
+    - name: opensuse
+      versions:
+        - all
 
   galaxy_tags:
     - ntp
