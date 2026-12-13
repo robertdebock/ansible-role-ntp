@@ -12,6 +12,7 @@
       RedHat: &redhat_check_package []
       Rocky: *redhat_check_package
       Suse: []
+      Archlinux: []
     ntp_check_packages: "{{ _ntp_check_packages[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_ntp_check_packages[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_ntp_check_packages[ansible_facts['os_family']] | default(_ntp_check_packages['default']))) }}"
     _ntp_check_command:
       default: ntpstat
